@@ -19,19 +19,19 @@ jobs:
           token: ${{ secrets.CARDS_TOKEN || github.token }}
           output: ${{ runner.temp }}/cards
 
-      - name: Recolor SVGs to Black/Gray/White + Emerald & Obsidian Purple duotone
+      - name: Recolor SVGs to Pure Black / White / Gray
         run: |
           python3 - <<'PY'
           import re, glob, os
-          DARK_SEQ  = ["#34d399", "#8b5cf6", "#10b981", "#a78bfa", "#a1a1aa", "#52525b"]
-          LIGHT_SEQ = ["#059669", "#6d28d9", "#047857", "#7c3aed", "#71717a", "#a1a1aa"]
+          DARK_SEQ  = ["#f4f4f5", "#a1a1aa", "#d4d4d8", "#71717a", "#e4e4e7", "#52525b"]
+          LIGHT_SEQ = ["#18181b", "#71717a", "#3f3f46", "#a1a1aa", "#52525b", "#d4d4d8"]
 
           for path in sorted(glob.glob(os.path.join(os.environ["RUNNER_TEMP"], "cards", "*.svg"))):
               name = os.path.basename(path)
               dark = "-dark" in name
               seq = DARK_SEQ if dark else LIGHT_SEQ
-              em = "#34d399" if dark else "#059669"
-              ob = "#8b5cf6" if dark else "#6d28d9"
+              hi = "#fafafa" if dark else "#09090b"
+              lo = "#71717a" if dark else "#a1a1aa"
               txt = open(path, encoding="utf-8").read()
 
               seen = {}
@@ -51,13 +51,13 @@ jobs:
               txt = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", remap, txt)
 
               if "summary" in name:
-                  grad = (f'<defs><linearGradient id="emOb" x1="0%" y1="0%" x2="100%" y2="100%">'
-                          f'<stop offset="0%" stop-color="{em}"/><stop offset="100%" stop-color="{ob}"/>'
+                  grad = (f'<defs><linearGradient id="monoRing" x1="0%" y1="0%" x2="100%" y2="100%">'
+                          f'<stop offset="0%" stop-color="{hi}"/><stop offset="100%" stop-color="{lo}"/>'
                           f'</linearGradient></defs>')
                   idx = txt.find(">")
                   if idx != -1:
                       txt = txt[:idx+1] + grad + txt[idx+1:]
-                  txt = re.sub(r'(<circle[^>]*stroke=")#[0-9a-fA-F]{6}("[^>]*stroke-dasharray)', r'\1url(#emOb)\2', txt)
+                  txt = re.sub(r'(<circle[^>]*stroke=")#[0-9a-fA-F]{6}("[^>]*stroke-dasharray)', r'\1url(#monoRing)\2', txt)
 
               open(path, "w", encoding="utf-8").write(txt)
           PY
@@ -71,7 +71,7 @@ jobs:
           git add -- *.svg
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --quiet -m 'Update duotone README cards'
+          git commit --quiet -m 'Update monochrome README cards'
           if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
             echo "No changes"
             exit 0
