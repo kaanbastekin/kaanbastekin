@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="12" viewBox="0 0 900 12" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+  <defs>
+    
+    <linearGradient id="duo-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="duoRev-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <style>
+      .pulse {
+        stroke-dasharray: 96 920;
+        stroke-dashoffset: 920;
+        animation: glide 7s linear infinite;
+      }
+      @keyframes glide {
+        0% { stroke-dashoffset: 920; }
+        100% { stroke-dashoffset: -120; }
+      }
+    </style>
+  </defs>
+  <line x1="0" y1="6" x2="900" y2="6" stroke="#1E222D" stroke-width="1"/>
+  <line x1="0" y1="6" x2="900" y2="6" stroke="url(#duo-dark)" stroke-width="1.6" stroke-linecap="round" class="pulse"/>
+</svg>
