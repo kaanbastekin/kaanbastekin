@@ -1,0 +1,79 @@
+name: Update README cards
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pedrocatalao/github-cool-readme@v1
+        with:
+          token: ${{ secrets.CARDS_TOKEN || github.token }}
+          output: ${{ runner.temp }}/cards
+
+      - name: Recolor SVGs to Black/Gray/White + Emerald & Obsidian Purple duotone
+        run: |
+          python3 - <<'PY'
+          import re, glob, os
+          DARK_SEQ  = ["#34d399", "#8b5cf6", "#10b981", "#a78bfa", "#a1a1aa", "#52525b"]
+          LIGHT_SEQ = ["#059669", "#6d28d9", "#047857", "#7c3aed", "#71717a", "#a1a1aa"]
+
+          for path in sorted(glob.glob(os.path.join(os.environ["RUNNER_TEMP"], "cards", "*.svg"))):
+              name = os.path.basename(path)
+              dark = "-dark" in name
+              seq = DARK_SEQ if dark else LIGHT_SEQ
+              em = "#34d399" if dark else "#059669"
+              ob = "#8b5cf6" if dark else "#6d28d9"
+              txt = open(path, encoding="utf-8").read()
+
+              seen = {}
+              def remap(m):
+                  raw = m.group(0)
+                  h = m.group(1)
+                  if len(h) == 3:
+                      h = "".join(c*2 for c in h)
+                  r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+                  if max(r, g, b) - min(r, g, b) <= 18:
+                      return raw
+                  key = h.lower()
+                  if key not in seen:
+                      seen[key] = seq[len(seen) % len(seq)]
+                  return seen[key]
+
+              txt = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", remap, txt)
+
+              if "summary" in name:
+                  grad = (f'<defs><linearGradient id="emOb" x1="0%" y1="0%" x2="100%" y2="100%">'
+                          f'<stop offset="0%" stop-color="{em}"/><stop offset="100%" stop-color="{ob}"/>'
+                          f'</linearGradient></defs>')
+                  idx = txt.find(">")
+                  if idx != -1:
+                      txt = txt[:idx+1] + grad + txt[idx+1:]
+                  txt = re.sub(r'(<circle[^>]*stroke=")#[0-9a-fA-F]{6}("[^>]*stroke-dasharray)', r'\1url(#emOb)\2', txt)
+
+              open(path, "w", encoding="utf-8").write(txt)
+          PY
+
+      - name: Publish the cards on the cards branch
+        run: |
+          if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then echo "No cards: they're off"; exit 0; fi
+          git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true
+          git switch --quiet --orphan cards
+          cp "$RUNNER_TEMP"/cards/*.svg .
+          git add -- *.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m 'Update duotone README cards'
+          if git rev-parse --quiet --verify origin/cards >/dev/null && git diff --quiet origin/cards HEAD; then
+            echo "No changes"
+            exit 0
+          fi
+          git push --force origin cards
