@@ -22,7 +22,7 @@ jobs:
             dist/contribution-fx.svg?theme=circuit&palette=github
             dist/contribution-fx-dark.svg?theme=circuit&palette=github&mode=dark
 
-      - name: Recolor circuit graph to Emerald + Obsidian Purple duotone
+      - name: Recolor circuit graph to Pure Black / White / Gray
         run: |
           python3 - <<'PY'
           import re, glob, os
@@ -42,9 +42,9 @@ jobs:
                   key = h.lower()
                   if key not in seen:
                       if dark:
-                          seen[key] = "#4c1d95" if lum < 65 else ("#7c3aed" if lum < 115 else ("#10b981" if lum < 165 else "#34d399"))
+                          seen[key] = "#27272a" if lum < 65 else ("#52525b" if lum < 115 else ("#a1a1aa" if lum < 165 else "#fafafa"))
                       else:
-                          seen[key] = "#ddd6fe" if lum > 195 else ("#7c3aed" if lum > 150 else ("#10b981" if lum > 105 else "#047857"))
+                          seen[key] = "#e4e4e7" if lum > 195 else ("#a1a1aa" if lum > 150 else ("#52525b" if lum > 105 else "#09090b"))
                   return seen[key]
               txt = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", remap, txt)
               open(path, "w", encoding="utf-8").write(txt)
