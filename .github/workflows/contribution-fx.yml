@@ -1,0 +1,58 @@
+name: contribution-fx
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Sur1ive/contribution-fx@v1
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.CARDS_TOKEN || github.token }}
+          outputs: |
+            dist/contribution-fx.svg?theme=circuit&palette=github
+            dist/contribution-fx-dark.svg?theme=circuit&palette=github&mode=dark
+
+      - name: Recolor circuit graph to Emerald + Obsidian Purple duotone
+        run: |
+          python3 - <<'PY'
+          import re, glob, os
+          for path in sorted(glob.glob("dist/*.svg")):
+              dark = "dark" in os.path.basename(path)
+              txt = open(path, encoding="utf-8").read()
+              seen = {}
+              def remap(m):
+                  raw = m.group(0)
+                  h = m.group(1)
+                  if len(h) == 3:
+                      h = "".join(c*2 for c in h)
+                  r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+                  if max(r, g, b) - min(r, g, b) <= 18:
+                      return raw
+                  lum = 0.299 * r + 0.587 * g + 0.114 * b
+                  key = h.lower()
+                  if key not in seen:
+                      if dark:
+                          seen[key] = "#4c1d95" if lum < 65 else ("#7c3aed" if lum < 115 else ("#10b981" if lum < 165 else "#34d399"))
+                      else:
+                          seen[key] = "#ddd6fe" if lum > 195 else ("#7c3aed" if lum > 150 else ("#10b981" if lum > 105 else "#047857"))
+                  return seen[key]
+              txt = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", remap, txt)
+              open(path, "w", encoding="utf-8").write(txt)
+          PY
+
+      - uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
