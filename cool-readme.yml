@@ -1,0 +1,27 @@
+user: kaanbastekin
+
+show: [summary, languages, streaks, weekly]
+
+count:
+  private: true
+  orgs: true
+
+look:
+  style: classic
+  color: github           # Workflow tarafından Zümrüt Yeşili + Obsidyen Moru duotone palete dönüştürülür
+  animations: true
+  background: none
+  border: false
+
+cards:
+  summary:
+    title: Özet
+    ring: percent
+  languages:
+    title: En Çok Kullanılan Diller
+    count: 6
+    other: true
+  streaks:
+    title: Katkı Serisi
+  weekly:
+    title: Haftalık Ritim
