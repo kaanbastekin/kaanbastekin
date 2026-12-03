@@ -7,19 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/kaan-bastekin-6a02a5375/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-linkedin-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-linkedin-light.svg" />
-      <img alt="LinkedIn — in/kaan-bastekin" src="./assets/pill-linkedin-dark.svg" height="40" />
-    </picture>
-  </a>&nbsp;&nbsp;&nbsp;<a href="mailto:bastekink@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-email-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-email-light.svg" />
-      <img alt="E-posta — bastekink@gmail.com" src="./assets/pill-email-dark.svg" height="40" />
-    </picture>
-  </a>
+  <a href="https://www.linkedin.com/in/kaan-bastekin-6a02a5375/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/pill-linkedin-light.svg" /><img alt="LinkedIn — in/kaan-bastekin" src="./assets/pill-linkedin-dark.svg" height="40" /></picture></a>&nbsp;&nbsp;&nbsp;<a href="mailto:bastekink@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/pill-email-light.svg" /><img alt="E-posta — bastekink@gmail.com" src="./assets/pill-email-dark.svg" height="40" /></picture></a>
 </p>
 
 <p align="center">

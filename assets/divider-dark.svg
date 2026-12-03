@@ -2,14 +2,14 @@
 <svg width="900" height="12" viewBox="0 0 900 12" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
   <defs>
     
-    <linearGradient id="duo-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="50%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#8B5CF6"/>
+    <linearGradient id="monoGrad-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="55%" stop-color="#A1A1AA"/>
+      <stop offset="100%" stop-color="#3F3F46"/>
     </linearGradient>
-    <linearGradient id="duoRev-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#34D399"/>
+    <linearGradient id="pillStroke-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#71717A"/>
+      <stop offset="100%" stop-color="#262B35"/>
     </linearGradient>
 
     <style>
@@ -24,6 +24,6 @@
       }
     </style>
   </defs>
-  <line x1="0" y1="6" x2="900" y2="6" stroke="#1E222D" stroke-width="1"/>
-  <line x1="0" y1="6" x2="900" y2="6" stroke="url(#duo-dark)" stroke-width="1.6" stroke-linecap="round" class="pulse"/>
+  <line x1="0" y1="6" x2="900" y2="6" stroke="#21262D" stroke-width="1"/>
+  <line x1="0" y1="6" x2="900" y2="6" stroke="url(#monoGrad-dark)" stroke-width="1.5" stroke-linecap="round" class="pulse"/>
 </svg>
